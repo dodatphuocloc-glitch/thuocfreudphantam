@@ -1,0 +1,16 @@
+{
+  "name": "Thước phản tư tâm lý",
+  "short_name": "Freud Ruler",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#004080",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

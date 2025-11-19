@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#004080">
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+
+<!-- Bắt buộc cho iPhone -->
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="color-scheme" content="light">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Thước phản tư tâm lý và khơi dậy nhân tính làm người</title>
+</head>
+<body>
+<div id="helpModal" style="display:none; position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); width:90%; height:85%; background:#fff; border:2px solid #004080; padding:12px; overflow:auto; z-index:1000; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+  <button id="closeHelp" style="margin-bottom:8px;">Đóng</button>
+  <pre id="helpText" style="white-space: pre-wrap; font-size:18px;"></pre>
+</div>
+<!-- Modal Nhật ký -->
+<div id="reviewModal" style="
+  display:none; position:fixed; top:50%; left:50%; transform: translate(-50%, -50%); width:90%; height:85%;
+  background:#fff; border:2px solid #004080; padding:12px; overflow:auto;
+  z-index:1000; box-shadow:0 4px 12px rgba(0,0,0,0.3);
+">
+  <button id="closeReview" style="margin-bottom:8px;">Đóng</button>
+<div id="reviewContent" style="font-size:16px;"></div>
+</div>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>THƯỚC PHẢN TƯ TÂM LÝ VÀ KHƠI DẬY NHÂN TÍNH LÀM NGƯỜI🖤🕊️</h1>
+      <small><em><b>(Lấy cảm hứng từ thuyết Phân Tâm học của Sigmund Freud)</b></em></small>
+    </div>
+  </header>
+
+  <div class="ruler-wrap">
+  
+    <div style="flex:1">
+      <div id="ruler" class="ruler">
+      <div class="label-left top" style="font-size:14px; color:rgb(255,215,0)" align="center">😇<b> SIÊU NGÃ (+10000)</b></div>
+<div class="label-left middle" style="font-size:14px" align="center"><svg width="24" height="24" viewBox="0 0 24 17" fill="#004080" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="12" cy="7" r="4"/>
+  <path d="M12 14c-5 0-8 2.5-8 5v1h16v-1c0-2.5-3-5-8-5z"/>
+</svg>
+<b>BẢN <span style="color:rgb(255,215,0)">NGÃ</span> (0)</b></div>
+<div class="label-left bottom" style="font-size:14px" align="center">😈<b> BẢN NĂNG (-10000)</b></div>
+
+        <div id="led" class="led" title="LED trạng thái"></div>
+        <div id="slider" class="slider">
+          &nbsp;⬇︎
+          <div class="knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <div>Thời gian còn lại: <span id="countdown" class="countdown">--</span></div>
+    <div id="totalScore" style="display:none;">Tổng điểm: <span id="total" class="total">0</span></div>
+  </div>
+
+  <div class="controls">
+    <button id="resetBtn" class="btn warn">Reset</button>
+    <button id="revBtn">Hồi vị</button>
+    <button id="helpBtn" class="btn">Hướng dẫn</button>
+    <button id="reviewBtn" class="btn">Nhật ký</button>
+
+  </div>
+
+  <div class="footer">
+    <strong>Lưu ý:</strong> Thước chỉ có tác dụng giáo dục tự phản tư, không dùng để phán xét nhân cách, không thể thay thế điều trị tâm lý chuyên môn.
+  </div>
+</div>
+</body>
+</html> 

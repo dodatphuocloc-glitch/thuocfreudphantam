@@ -1,0 +1,232 @@
+
+  :root{
+    --bg:#f4f7fb;
+    --ruler-bg:#0b63a8;
+    --slider:#ffffff;
+    --led-size:48px;
+    --green:#2ecc71; --amber:#f39c12; --red:#e74c3c; --white:#ffffff;
+  }
+ body {
+  font-family: system-ui,Segoe UI,Roboto,Helvetica,Arial;
+  margin:0;
+  padding:12px;
+  background-color: #ffffff !important;
+  color: #123 !important;
+  color-scheme: light;
+}
+.container{max-width:420px;margin:0 auto;}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+h1{font-size:16px;margin:0}
+small{color:#456}
+.ruler-wrap{display:flex;gap:12px;align-items:center}
+.ruler{
+  width:80px; 
+  height:500px; 
+  background:#ffffff; 
+  border-top: 40px solid #004080;
+  border-right: 10px solid #004080; 
+  border-bottom: 20px solid #004080;
+  border-left: 10px solid #004080; 
+  border-radius:10px;
+  position:relative;
+  box-shadow:0 4px 10px rgba(0,0,0,0.12); 
+  margin:auto;
+  touch-action:none;
+}
+.tick { 
+  position: absolute; 
+  left: 8px; 
+  right: 8px; 
+  height: 1px; 
+  background: rgba(0,0,0,0.5);
+}
+.label{position:absolute; left:50px; transform:translateX(-100%); color:#000; font-weight:600; font-size:12px}
+.slider{
+  position:absolute; left:6px; right:6px; height:10px; border-radius:6px; border: 5px solid #000; background:var(--slider);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.25);
+  touch-action:none; user-select:none; cursor:grab;
+  font-weight:600; font-size:13px;
+}
+.slider .knob {
+  width: 17px;
+  height: 17px;
+  background: blue;
+  border: 4px solid #000;
+  border-radius: 4px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.slider:active{background:#eaeaea}
+.led{position: absolute; top: -35px; left: 30%; width:24px; height:24px; border-radius:50%; border: 4px solid #000; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+.led.white{background:var(--white)}
+.led.green{background:var(--green)}
+.led.amber{background:var(--amber)}
+.led.red{background:var(--red)}
+.led.pulse{animation:ledPulse 1s infinite}
+@keyframes ledPulse{0%{box-shadow:0 0 6px rgba(255,255,255,0.12)}50%{box-shadow:0 0 18px rgba(0,0,0,0.18)}100%{box-shadow:0 0 6px rgba(255,255,255,0.12)}}
+.status{margin-top:10px; display:flex;justify-content:space-between;align-items:center}
+.countdown,.total{font-weight:700}
+.controls {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;  /* căn giữa theo ngang */
+  gap: 12px;               /* khoảng cách giữa 2 nút */
+  flex-wrap: wrap;          /* xuống dòng khi màn hình nhỏ */
+}
+
+.btn{background:#fff;border:1px solid #d0d7de;padding:8px 10px;border-radius:8px;cursor:pointer}
+.btn.warn{background:#f6d7cf}
+.footer{margin-top:14px;font-size:13px;color:#456}
+
+.hidden { display: none; }
+
+/* LED cam nhấp nháy theo nhịp tiếng còi (~210ms) */
+.led.pulse {
+  animation: pulseFlash 1s infinite;
+}
+
+@keyframes pulseFlash {
+  0%   { opacity: 1; }
+  50%  { opacity: 0; }
+  100% { opacity: 1; }
+}
+/* LED đỏ pulse riêng */
+/* Hiệu ứng riêng cho LED đỏ — hoàn toàn tách biệt */
+.led-red-alert {
+  animation: ledRedFlash 0.5s infinite ease-in-out;
+}
+
+@keyframes ledRedFlash {
+  0%   { background: #e74c3c; box-shadow: 0 0 6px #e74c3c; }
+  50%  { background: #3d0000; box-shadow: 0 0 12px #ff1a1a; }
+  100% { background: #e74c3c; box-shadow: 0 0 6px #e74c3c; }
+}
+
+
+.pulse-amber {
+  animation: amberBlink 1.885s infinite;
+}
+
+@keyframes amberBlink {
+  0% { opacity: 1; }
+  50% { opacity: 0.1; }
+  100% { opacity: 1; }
+}
+
+.label-left {
+  position: absolute;
+  left: -110px; /* căn trái ra ngoài 1 chút, bạn chỉnh tùy ý */
+  width: 100px;
+  color: #004080;
+  font-weight: 600;
+  font-size: 13px;
+  user-select: none;
+}
+
+.label-left.top {
+  top: 0px; /* gần top border */
+  left:-125px;
+ 
+}
+
+.label-left.middle {
+  top: 51%; 
+  left: -130px;
+  transform: translateY(-50%);
+}
+
+.label-left.bottom {
+  bottom: -15px; /* gần bottom border */
+  left:-130px;
+}
+.label-right{
+  position: absolute;
+  left: -110px; /* căn trái ra ngoài 1 chút, bạn chỉnh tùy ý */
+  width: 100px;
+  color: #004080;
+  font-weight: 600;
+  font-size: 13px;
+  user-select: none;
+}
+
+.label-right.top {
+  top: 0px; /* gần top border */
+  left:-118px;
+ 
+}
+
+.label-right.middle {
+  top: 49%; 
+  left: -118px;
+  transform: translateY(-50%);
+}
+
+.label-right.bottom {
+  bottom: 0px; /* gần bottom border */
+  left:-118px;
+}
+/* ==== NÚT ĐỒNG BỘ – SANG TRỌNG NHƯ iOS ==== */
+.btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid #004080;
+  color: #004080;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+
+.btn:hover {
+  background: #004080;
+  color: #ffffff;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* Nút cảnh báo */
+.btn.warn {
+  border-color: #b00020;
+  color: #b00020;
+}
+
+.btn.warn:hover {
+  background: #b00020;
+  color: white;
+}
+
+/* Các nút không có class cũng được đồng bộ */
+#revBtn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 2px solid #004080;
+  color: #004080;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+
+#revBtn:hover {
+  background: #004080;
+  color: #ffffff;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+}
+
+#revBtn:active {
+  transform: scale(0.96);
+}
+strong {
+  font-weight: 1000 !important;
+}
+
